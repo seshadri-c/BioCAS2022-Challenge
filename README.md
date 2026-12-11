@@ -1,6 +1,6 @@
-# Respiratory Sound Classification
+# Respiratory Sound Classification (IEEE BioCAS 2022 Grand Challenge)
 
-The objective of this project is to explore different feature extraction techniques and classification models to improve the current state-of-the-art. The dataset used is the dataset given by IEEE BioCAS 2022 Grand challenge collected from from the Shanghai Children’s Medical Center (SCMC), targeting children ranging from 1 month to 18 years old.
+The objective of this project is to explore different feature extraction techniques and classification models to improve the current state-of-the-art. The dataset used is the dataset given by IEEE BioCAS 2022 Grand challenge collected from the Shanghai Children’s Medical Center (SCMC), targeting children ranging from 1 month to 18 years old.
 
 ## Training and testing flows
 
@@ -49,7 +49,7 @@ python main.py --task task_level --wav wav_path --in input_json --out output_jso
 ```
 
 ## Preprocessing Techniques
-We are first loading the given .wav audio files. Resampling can be performed if required to standardize the sampling rate. Since the dataset is sampled at the standard sampling rate of 22050, we have retained the same sampling rate throughout. The audio can also be resized to the same length through truncation or padding to standardize the lengths. However, to preserve the features of the different segments we have avoided resizing. The audio data can be augmented using time shifts. Mel spectrograms are generated from the audio data and used as input to the model. Spectrograms are used as they are capable of presenting audio data in terms of time, frequency and intensity. They can be directly used int he form of an image. Mel spectrograms use the Mel scale which models human hearing by highlighting certain frequencies better than others. Sounds of equal distance on Mel scale are perceived to be of equal distance to humans. The spectrogram data can be further augmented to produce using techniques such as time masking and frequency masking. This will help imrpove the performance and outcome of the model. Time masking is done by blocking out a range of time using vertical bars. Frequency masking is done by blocking out a range of frequency using horizontal bars. These spectrograms are then fed as inputs to models.
+We are first loading the given .wav audio files. Resampling can be performed if required to standardize the sampling rate. Since the dataset is sampled at the standard sampling rate of 22050, we have retained the same sampling rate throughout. The audio can also be resized to the same length through truncation or padding to standardize the lengths. However, to preserve the features of the different segments we have avoided resizing. The audio data can be augmented using time shifts. Mel spectrograms are generated from the audio data and used as input to the model. Spectrograms are used as they are capable of presenting audio data in terms of time, frequency and intensity. They can be directly used in the form of an image. Mel spectrograms use the Mel scale which models human hearing by highlighting certain frequencies better than others. Sounds of equal distance on Mel scale are perceived to be of equal distance to humans. The spectrogram data can be further augmented using techniques such as time masking and frequency masking. This will help improve the performance and outcome of the model. Time masking is done by blocking out a range of time using vertical bars. Frequency masking is done by blocking out a range of frequency using horizontal bars. These spectrograms are then fed as inputs to models.
 
 ## Dependencies
 
@@ -68,7 +68,7 @@ The following libraries have been used in this project
 
 ## Model architecture
 
-A Convolutional Neural Network(CNN) is used to classify the spectrograms. The CNN consists of 15 2D convolution layers with batch normalization and leaky ReLU activation followed by a flattening later and a dense layer. The convolution layers extract and highlight the features from the spectrograms while the dense layer performs the final classification. Batch normalization contributes to regularizing the neural network improving the efficieny of the model. Rectified Linear Unit(ReLU) is used the activation function as it offers advantages such as cheaper computation, faster convergence and sparse activation as compared to other activation functions. LeakyReLU is a modified version of ReLU that fixes the problem of vanishing gradient.
+A Convolutional Neural Network (CNN) is used to classify the spectrograms. The CNN consists of 15 2D convolution layers with batch normalization and leaky ReLU activation followed by a flattening layer and a dense layer. The convolution layers extract and highlight the features from the spectrograms while the dense layer performs the final classification. Batch normalization contributes to regularizing the neural network improving the efficieny of the model. Rectified Linear Unit(ReLU) is used the activation function as it offers advantages such as cheaper computation, faster convergence and sparse activation as compared to other activation functions. LeakyReLU is a modified version of ReLU that fixes the problem of vanishing gradient.
 
 The model architectures for the different tasks are as shown below.
 
