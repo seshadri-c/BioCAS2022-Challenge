@@ -1,4 +1,4 @@
-(multi_sl) (base) seshadri_c@gnode40:~/home/BioCAS/codes$ python train_2_2.py 
+$ python train_2_2.py 
 use_cuda: True
 1559 390 1559 390
 {'DAS', 'Poor Quality', 'CAS', 'Normal', 'CAS _ DAS'}

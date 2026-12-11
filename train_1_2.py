@@ -87,7 +87,7 @@ def test_epoch(epoch, test_loader, model, criterion):
 def training_testing(train_loader, test_loader, model, criterion, model_opt, resume):
     
     epoch = 0
-    checkpoint_dir = "/ssd_scratch/cvit/seshadri_c/temp_task_1_2/"
+    checkpoint_dir = "./temp_task_1_2/"
     os.makedirs(checkpoint_dir, exist_ok=True)
 
     checkpoint_path = checkpoint_dir + "checkpoint_1_2.pt"
@@ -95,7 +95,7 @@ def training_testing(train_loader, test_loader, model, criterion, model_opt, res
         model, model_opt, epoch = load_ckp(checkpoint_path, model, model_opt)
         resume = False
         print("Resuming Training from Epoch Number : ", epoch)
-    checkpoint_duplicate_dir = "/scratch/seshadri_c/temp_task_1_2/"
+    checkpoint_duplicate_dir = "./temp_task_1_2_backup/"
     os.makedirs(checkpoint_duplicate_dir, exist_ok=True)
 
     checkpoint_duplicate_path = checkpoint_duplicate_dir + "checkpoint_" + str(epoch + 1) + ".pt"

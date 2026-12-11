@@ -1,4 +1,4 @@
-(multi_sl) (base) seshadri_c@gnode40:~/home/BioCAS/codes$ python train_1_2.py 
+$ python train_1_2.py 
 use_cuda: True
 4485 1122 4485 1122
 {'Rhonchi', 'Normal', 'Wheeze', 'Fine Crackle', 'Stridor', 'Coarse Crackle', 'Wheeze+Crackle'}
